@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fbf5ed">
+<meta name="theme-color" content="#171116">
+<!-- <meta name="theme-color" content="#fbf5ed"> -->
 <title>Marry me</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -467,6 +468,160 @@ button:disabled {
   45% { transform: translateY(0); }
   55% { transform: translateY(0); }
   100% { transform: translateY(-100%); }
+}
+
+
+
+/* =========================================
+   18-SECOND ROMANTIC PRELUDE
+========================================= */
+
+#preludeOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px;
+  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      rgba(255, 250, 242, .97),
+      rgba(245, 239, 229, .98) 65%
+    );
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition:
+    opacity .9s ease,
+    visibility .9s ease;
+}
+
+#preludeOverlay.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#preludeOverlay.leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prelude-content {
+  position: relative;
+  z-index: 2;
+  width: min(600px, 100%);
+}
+
+.prelude-symbol {
+  color: var(--terra);
+  font-family: "Playfair Display", serif;
+  font-size: 35px;
+  margin-bottom: 35px;
+
+  animation: preludeHeartbeat 2.5s ease-in-out infinite;
+}
+
+@keyframes preludeHeartbeat {
+  50% {
+    transform: scale(1.16);
+    opacity: .65;
+  }
+}
+
+.prelude-eyebrow {
+  color: var(--muted);
+  font-size: 8px;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.prelude-message {
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--ink);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(27px, 5vw, 43px);
+  font-weight: 400;
+  line-height: 1.5;
+
+  opacity: 0;
+  transform: translateY(15px);
+  filter: blur(5px);
+
+  transition:
+    opacity 1.1s ease,
+    transform 1.1s ease,
+    filter 1.1s ease;
+}
+
+.prelude-message.show {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.prelude-divider {
+  width: 45px;
+  height: 1px;
+  margin: 30px auto;
+  background: var(--gold);
+  opacity: .7;
+}
+
+.prelude-caption {
+  color: var(--muted);
+  font-family: "Caveat", cursive;
+  font-size: 23px;
+  opacity: .8;
+}
+
+.prelude-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(197, 163, 108, .12);
+  filter: blur(80px);
+  pointer-events: none;
+
+  animation: preludeGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes preludeGlow {
+  from {
+    transform: scale(.8);
+    opacity: .5;
+  }
+
+  to {
+    transform: scale(1.3);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #preludeOverlay,
+  .prelude-message {
+    transition: none;
+  }
+
+  .prelude-symbol,
+  .prelude-glow {
+    animation: none;
+  }
 }
 
 /* =========================================
@@ -2214,6 +2369,941 @@ body {
 
 }
 
+/* =====================================================
+   VERSION 10 — MIDNIGHT BURGUNDY · HYBRID THEME
+   Visual overrides only. Original layout and JS preserved.
+===================================================== */
+
+:root {
+  --paper: #171116;
+  --paper-light: #241A22;
+  --paper-dark: #110D12;
+
+  --ink: #F1E8DF;
+  --muted: #B6A2A0;
+
+  --terra: #A87978;
+  --terra-dark: #82565D;
+
+  --sage: #A4A18E;
+  --wine: #593440;
+
+  --gold: #C5A36D;
+  --gold-light: #E8D3AD;
+
+  --shadow: 0 25px 70px rgba(0,0,0,.35);
+}
+
+/* GLOBAL BACKGROUND */
+
+html {
+  background: #171116;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(89,52,64,.28), transparent 58%),
+    #171116;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #79515D;
+  color: #FFF8F0;
+}
+
+button:focus-visible {
+  outline-color: var(--gold);
+}
+
+.ambient {
+  background:
+    radial-gradient(circle at 14% 15%, rgba(168,121,120,.14), transparent 34%),
+    radial-gradient(circle at 85% 80%, rgba(197,163,109,.10), transparent 34%),
+    radial-gradient(ellipse at 50% 48%, rgba(89,52,64,.18), transparent 65%),
+    #171116;
+}
+
+.grain {
+  opacity: .075;
+}
+
+.light-orb {
+  background: rgba(197,163,109,.10);
+  opacity: .75;
+}
+
+.orb-two {
+  background: rgba(168,121,120,.11);
+}
+
+/* ATMOSPHERIC DETAILS */
+
+.floating-particle {
+  background: var(--gold-light);
+  box-shadow: 0 0 12px rgba(197,163,109,.45);
+}
+
+.floating-heart {
+  text-shadow: 0 3px 15px rgba(168,121,120,.2);
+}
+
+.heart-burst {
+  text-shadow: 0 3px 12px rgba(168,121,120,.22);
+}
+
+/* TYPOGRAPHY */
+
+.eyebrow {
+  color: var(--gold);
+}
+
+.script {
+  color: #C58E91;
+}
+
+.text-btn {
+  color: #B6A2A0;
+}
+
+.intro-date {
+  color: #B6A2A0;
+}
+
+.intro-description {
+  color: #C0B0AC;
+}
+
+.intro-content h1 {
+  color: #F1E8DF;
+}
+
+.intro-content h1 em {
+  color: #C58E91;
+}
+
+.intro-flower {
+  color: #C5A36D;
+  text-shadow: 0 5px 20px rgba(197,163,109,.2);
+}
+
+.intro-bottom {
+  color: #A58E91;
+}
+
+/* BUTTONS */
+
+.primary-btn {
+  border-color: #A87978;
+  background: linear-gradient(135deg, #70434E, #593440);
+  color: #F8EFE7;
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
+}
+
+.primary-btn:hover {
+  border-color: #C5A36D;
+  background: linear-gradient(135deg, #80505A, #67404B);
+  box-shadow: 0 12px 28px rgba(0,0,0,.3);
+}
+
+.primary-btn::before {
+  background: rgba(255,238,215,.16);
+}
+
+/* MUSIC CONTROL */
+
+.music-control {
+  border-color: rgba(197,163,109,.32);
+  background: rgba(36,26,34,.82);
+  color: #F1E8DF;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+
+.music-control:hover {
+  border-color: var(--gold);
+  background: rgba(52,35,46,.92);
+}
+
+.music-dot {
+  background: #A4A18E;
+}
+
+.music-control.playing .music-dot {
+  background: #C58E91;
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 7px rgba(197,163,109,.16);
+  }
+}
+
+/* SCREEN TRANSITIONS */
+
+.page-wipe {
+  background:
+    radial-gradient(circle at 50% 45%, rgba(89,52,64,.45), transparent 55%),
+    #110D12;
+}
+
+/* INTRO FRAME */
+
+.intro-frame {
+  border-color: rgba(197,163,109,.35);
+  box-shadow:
+    inset 0 0 0 7px rgba(197,163,109,.035),
+    0 0 0 1px rgba(197,163,109,.08);
+}
+
+.intro-frame::before {
+  border-color: rgba(197,163,109,.18);
+}
+
+.intro-frame::after {
+  background: #171116;
+  color: #C5A36D;
+}
+
+.intro-flower::before,
+.intro-flower::after {
+  color: #C5A36D;
+}
+
+/* CHAPTERS */
+
+#chapters {
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(89,52,64,.24), transparent 55%),
+    #171116;
+}
+
+.chapter-heading h2 {
+  color: #F1E8DF;
+}
+
+.chapter-heading p {
+  color: #B6A2A0;
+}
+
+#chapters .chapter-heading::before,
+#chapters .chapter-heading::after {
+  color: #C5A36D;
+}
+
+.chapter-ornaments .ornament-side-note {
+  color: rgba(197,163,109,.55);
+}
+
+/* BURGUNDY ENVELOPES */
+
+.envelope-card {
+  border-color: rgba(197,163,109,.22);
+  background:
+    linear-gradient(145deg, rgba(68,43,54,.78), rgba(36,26,34,.92));
+  box-shadow:
+    0 15px 38px rgba(0,0,0,.22),
+    inset 0 0 0 1px rgba(255,255,255,.015);
+}
+
+.envelope-card:hover {
+  border-color: rgba(197,163,109,.52);
+  box-shadow: 0 20px 45px rgba(0,0,0,.32);
+}
+
+.envelope-card::before {
+  color: rgba(197,163,109,.8);
+}
+
+.envelope-card::after {
+  color: rgba(197,163,109,.55);
+}
+
+.envelope {
+  background: #593440;
+  border-color: rgba(197,163,109,.24);
+  outline-color: rgba(197,163,109,.35);
+  box-shadow: 0 17px 38px rgba(0,0,0,.3);
+}
+
+.envelope-back {
+  background: linear-gradient(145deg, #70434F, #422832);
+}
+
+.envelope-front {
+  background: linear-gradient(145deg, #68404B, #3F2732);
+}
+
+.envelope-flap {
+  background: linear-gradient(150deg, #80515C, #593440);
+}
+
+.envelope-paper {
+  background: linear-gradient(145deg, #F6EDE2, #E9DCCB);
+  box-shadow: 0 5px 18px rgba(0,0,0,.15);
+}
+
+.envelope-paper::before {
+  color: #A87978;
+}
+
+.envelope-paper::after {
+  background: #C8AD91;
+}
+
+.envelope-seal {
+  background: radial-gradient(circle at 35% 30%, #C58E91, #70404C);
+  color: #F8E8D1;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+}
+
+.envelope-number {
+  color: #C58E91;
+}
+
+.envelope-title {
+  color: #F1E8DF;
+}
+
+.envelope-subtitle {
+  color: #B6A2A0;
+}
+
+.progress-note {
+  color: #B6A2A0;
+}
+
+.progress-line {
+  background: rgba(197,163,109,.18);
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #A87978, #C5A36D);
+}
+
+/* LETTER MODAL — HYBRID PARCHMENT */
+
+.letter-overlay {
+  background: rgba(12,8,13,.78);
+  backdrop-filter: blur(10px) saturate(.85);
+  -webkit-backdrop-filter: blur(10px) saturate(.85);
+}
+
+.letter-paper {
+  color: #493A35;
+  border-color: rgba(197,163,109,.52);
+
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(255,255,255,.95), transparent 42%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 33px,
+      rgba(153,119,94,.12) 34px
+    ),
+    linear-gradient(135deg, #FFF9EF, #F2E5D5 78%, #EADAC8);
+
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.48),
+    inset 0 0 42px rgba(197,163,109,.12);
+}
+
+.letter-paper h3 {
+  color: #493A35;
+}
+
+.letter-paper p,
+.letter-body {
+  color: #59483F;
+}
+
+.letter-signature {
+  color: #98616A;
+}
+
+.letter-paper::before,
+.letter-paper::after {
+  color: rgba(152,97,106,.52);
+}
+
+.letter-close {
+  color: #694B49;
+  border-color: rgba(152,97,106,.2);
+}
+
+.letter-close:hover {
+  background: rgba(152,97,106,.12);
+}
+
+/* PROMISE */
+
+#promise {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(89,52,64,.28), transparent 55%),
+    #171116;
+}
+
+.promise-inner h2 {
+  color: #F1E8DF;
+}
+
+.promise-inner p {
+  color: #C0B0AC;
+}
+
+.promise-inner .script {
+  color: #C58E91;
+}
+
+.promise-heart {
+  color: #C5A36D;
+  border-color: rgba(197,163,109,.42);
+  background:
+    radial-gradient(circle, rgba(197,163,109,.14), rgba(89,52,64,.22));
+  box-shadow:
+    0 0 0 7px rgba(197,163,109,.035),
+    0 9px 30px rgba(0,0,0,.22);
+}
+
+.promise-inner::before,
+.promise-inner::after {
+  color: rgba(197,163,109,.7);
+}
+
+.promise-ribbon {
+  color: #C5A36D;
+  border-color: rgba(197,163,109,.45);
+  background: rgba(36,26,34,.68);
+}
+
+/* GIFT SCENE */
+
+#gift {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(89,52,64,.3), transparent 52%),
+    #171116;
+}
+
+.gift-heading h2 {
+  color: #F1E8DF;
+}
+
+.gift-heading p {
+  color: #B6A2A0;
+}
+
+.gift-side-script {
+  color: rgba(197,163,109,.78);
+}
+
+.gift-sparkle {
+  color: #E2C48E;
+  text-shadow: 0 0 18px rgba(197,163,109,.5);
+}
+
+.gift-halo {
+  background: rgba(197,163,109,.24);
+  filter: blur(78px);
+}
+
+.gift-stage.opened .gift-halo {
+  opacity: .95;
+}
+
+.gift-rays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(197,163,109,0) 0deg 9deg,
+    rgba(232,211,173,.25) 10deg 11deg,
+    rgba(197,163,109,0) 12deg 20deg
+  );
+}
+
+.box-base {
+  background: linear-gradient(110deg, #351C28, #70404C 50%, #442330);
+  box-shadow: 0 25px 40px rgba(0,0,0,.4);
+}
+
+.box-base::before,
+.box-lid::before {
+  border-color: rgba(197,163,109,.65);
+}
+
+.box-base::after {
+  background: linear-gradient(90deg, transparent, #D6B77F, transparent);
+}
+
+.box-lid {
+  background: linear-gradient(115deg, #70404C, #925965 50%, #4D2936);
+}
+
+.box-lid::after {
+  color: #F0D8A8;
+}
+
+.ring-photo {
+  filter: drop-shadow(0 16px 28px rgba(0,0,0,.36));
+}
+
+.ring-placeholder {
+  border-color: rgba(197,163,109,.5);
+  background: rgba(36,26,34,.88);
+  color: #C0B0AC;
+}
+
+.ring-placeholder span {
+  color: #C5A36D;
+}
+
+.gift-hint {
+  color: #B6A2A0;
+}
+
+/* PROPOSAL */
+
+#proposal {
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(89,52,64,.36), transparent 55%),
+    #110D12;
+}
+
+#proposal::before {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(197,163,109,.16), transparent 42%),
+    radial-gradient(circle at 18% 28%, rgba(168,121,120,.13), transparent 31%),
+    radial-gradient(circle at 82% 72%, rgba(89,52,64,.22), transparent 34%);
+}
+
+#proposal::after {
+  border-color: rgba(197,163,109,.24);
+  outline-color: rgba(197,163,109,.12);
+}
+
+.proposal-frame-decoration::before {
+  border-color: rgba(197,163,109,.22);
+}
+
+.proposal-flower {
+  color: rgba(197,163,109,.52);
+}
+
+.proposal-flower small {
+  color: rgba(168,121,120,.7);
+}
+
+.proposal-topline,
+.proposal-bottomline {
+  color: rgba(197,163,109,.76);
+}
+
+.proposal-inner h1 {
+  color: #F1E8DF;
+}
+
+.proposal-inner h1 em {
+  color: #C58E91;
+}
+
+.proposal-inner .script {
+  color: #D1A0A0;
+}
+
+.proposal-message {
+  color: #C0B0AC;
+}
+
+.final-note {
+  color: #D0A0A0;
+}
+
+.proposal-date {
+  color: #C5A36D;
+}
+
+.proposal-heart-decoration {
+  color: #C58E91;
+  opacity: .2;
+  text-shadow: 0 0 22px rgba(168,121,120,.18);
+}
+
+#proposal .proposal-inner::before,
+#proposal .proposal-inner::after {
+  color: rgba(197,163,109,.65);
+}
+
+/* SCENE ORNAMENTS */
+
+.scene-ornaments {
+  color: #C5A36D;
+}
+
+.ornament-corner {
+  color: rgba(197,163,109,.58);
+  text-shadow: 0 5px 20px rgba(197,163,109,.08);
+}
+
+.ornament-corner small {
+  color: rgba(168,121,120,.72);
+}
+
+.ornament-stamp {
+  border-color: rgba(197,163,109,.62);
+  outline-color: rgba(197,163,109,.2);
+  color: #D4B77F;
+  background: rgba(36,26,34,.72);
+}
+
+.ornament-sparkle {
+  color: rgba(197,163,109,.8);
+}
+
+#intro::after,
+#chapters::after,
+#promise::after,
+#gift::after,
+#proposal::after {
+  border-color: rgba(197,163,109,.18);
+  outline-color: rgba(197,163,109,.08);
+}
+
+#intro::before,
+#chapters::before,
+#promise::before,
+#gift::before {
+  border-color: rgba(197,163,109,.10);
+}
+
+.intro-frame {
+  border-color: rgba(197,163,109,.28);
+}
+
+.intro-frame::before {
+  border-color: rgba(197,163,109,.16);
+}
+
+/* RELATIONSHIP COUNTER — DARK GLASS */
+
+.relationship-counter {
+  border: 1px solid rgba(197,163,109,.38);
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(43,30,40,.94),
+      rgba(28,20,29,.92)
+    );
+
+  box-shadow:
+    0 12px 38px rgba(0,0,0,.3),
+    inset 0 0 0 4px rgba(197,163,109,.035);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.relationship-counter::before,
+.relationship-counter::after {
+  color: #C5A36D;
+}
+
+.counter-kicker {
+  color: #C5A36D;
+}
+
+.counter-heading {
+  color: #F1E8DF;
+}
+
+.counter-unit {
+  border-color: rgba(197,163,109,.28);
+  background: rgba(255,255,255,.045);
+}
+
+.counter-value {
+  color: #D7B58A;
+}
+
+.counter-label {
+  color: #B6A2A0;
+}
+
+.counter-footnote {
+  color: #C58E91;
+}
+
+/* RESPONSIVE POLISH */
+
+@media (max-width: 680px) {
+  .envelope-card {
+    background: linear-gradient(145deg, rgba(68,43,54,.82), rgba(36,26,34,.96));
+  }
+
+  .letter-overlay {
+    background: rgba(12,8,13,.84);
+  }
+
+  .gift-halo {
+    background: rgba(197,163,109,.25);
+  }
+}
+
+@media (max-width: 480px) {
+  .relationship-counter {
+    background: rgba(36,26,34,.94);
+    border-color: rgba(197,163,109,.34);
+  }
+}
+
+
+/* =========================================
+   VERSION 10.1 — MIDNIGHT BURGUNDY PRELUDE
+========================================= */
+
+#preludeOverlay {
+  z-index: 10000 !important;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(89, 52, 64, .42),
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(197, 163, 109, .10),
+      transparent 68%
+    ),
+    #110D12 !important;
+
+  color: #F1E8DF;
+}
+
+#preludeOverlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#preludeOverlay.leaving {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+}
+
+#preludeOverlay .prelude-glow {
+  width: min(420px, 90vw);
+  height: min(420px, 90vw);
+
+  background: rgba(197, 163, 109, .20);
+
+  filter: blur(100px);
+  opacity: .8;
+}
+
+#preludeOverlay .prelude-symbol {
+  color: #C5A36D;
+  text-shadow: 0 0 28px rgba(197, 163, 109, .35);
+}
+
+#preludeOverlay .prelude-eyebrow {
+  color: #C5A36D;
+  opacity: .85;
+}
+
+#preludeOverlay .prelude-message {
+  color: #F1E8DF;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, .25);
+}
+
+#preludeOverlay .prelude-divider {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #C5A36D,
+    transparent
+  );
+  width: 70px;
+  opacity: .85;
+}
+
+#preludeOverlay .prelude-caption {
+  color: #C58E91;
+  opacity: 1;
+}
+
+/* Mobile refinement */
+
+@media (max-width: 600px) {
+  #preludeOverlay {
+    padding: 24px;
+  }
+
+  #preludeOverlay .prelude-eyebrow {
+    font-size: 7px;
+    letter-spacing: 2.5px;
+  }
+
+  #preludeOverlay .prelude-message {
+    font-size: clamp(25px, 7vw, 34px);
+    min-height: 120px;
+  }
+
+  #preludeOverlay .prelude-caption {
+    font-size: 21px;
+  }
+}
+
+/* =========================================
+   VERSION 11 — ELEGANT RING REVEAL
+   Remove floating + endless shine.
+   Replace with a calm, elegant reveal.
+========================================= */
+
+/* Initial state */
+.ring-photo-wrap {
+  opacity: 0;
+  transform: translate(-50%, 20px) scale(.92);
+  transition:
+    opacity 1.2s ease,
+    transform 1.5s cubic-bezier(.2, .75, .25, 1);
+  animation: none !important;
+}
+
+/* Reveal the ring */
+.gift-stage.opened .ring-photo-wrap {
+  opacity: 1;
+  transform: translate(-50%, -35px) scale(1);
+  animation: none !important;
+}
+
+/* Soft champagne glow behind the ring */
+.ring-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 12% 8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(197, 163, 109, .20) 0%,
+    rgba(197, 163, 109, .08) 42%,
+    transparent 72%
+  );
+  filter: blur(28px);
+  opacity: 0;
+  transform: scale(.8);
+  transition:
+    opacity 1.8s ease .45s,
+    transform 2s ease .45s;
+}
+
+/* Glow appears gently with the ring */
+.gift-stage.opened .ring-photo-wrap::before {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* Completely remove the old moving shine */
+.ring-photo-wrap::after {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Keep the actual ring image clear */
+.ring-photo {
+  filter:
+    drop-shadow(0 12px 22px rgba(0, 0, 0, .22))
+    drop-shadow(0 0 12px rgba(197, 163, 109, .10));
+}
+
+/* No motion for users who prefer reduced animation */
+@media (prefers-reduced-motion: reduce) {
+  .ring-photo-wrap,
+  .ring-photo-wrap::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* =========================================
+   VERSION 12 — SOFT ROSE PARCHMENT LETTERS
+   Muted paper tones for Midnight Burgundy.
+========================================= */
+
+/* Paper inside the three envelopes */
+.envelope-paper {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(126, 83, 78, .07) 32px
+    ),
+    linear-gradient(
+      145deg,
+      #e9dcd1,
+      #dfcec3 75%,
+      #d9c4ba
+    ) !important;
+
+  box-shadow:
+    inset 0 0 22px rgba(91, 48, 55, .055);
+}
+
+/* Envelope paper heart */
+.envelope-paper::before {
+  color: #95666a !important;
+}
+
+.envelope-paper::after {
+  background: rgba(149, 102, 106, .38) !important;
+}
+
+/* Opened letter */
+.letter-paper {
+  background:
+    radial-gradient(
+      ellipse at 12% 8%,
+      rgba(255, 239, 224, .35),
+      transparent 45%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 33px,
+      rgba(126, 83, 78, .075) 34px
+    ),
+    linear-gradient(
+      135deg,
+      #e9dcd1,
+      #e3d2c7 65%,
+      #ddc9bf
+    ) !important;
+
+  border-color: rgba(173, 125, 116, .28) !important;
+
+  box-shadow:
+    0 28px 82px rgba(0, 0, 0, .28),
+    inset 0 0 42px rgba(120, 75, 70, .045) !important;
+}
+
+/* Keep letter text comfortable to read */
+.letter-paper p,
+.letter-body {
+  color: #51403d !important;
+}
+
+/* Softer close button */
+.letter-close {
+  background: rgba(115, 69, 73, .09) !important;
+  color: #704c50 !important;
+}
+
+.letter-close:hover {
+  background: rgba(115, 69, 73, .16) !important;
+}
+
+
 </style>
 </head>
 
@@ -2307,11 +3397,45 @@ body {
     MADE WITH LOVE · FOR YOU, ALWAYS ♡
   </div>
 
+
 </section>
+
+<!-- =====================================
+     ROMANTIC PRELUDE
+===================================== -->
+
+
+<div id="preludeOverlay" aria-hidden="true">
+
+  <div class="prelude-glow"></div>
+
+  <div class="prelude-content">
+
+    <div class="prelude-symbol">♡</div>
+
+    <div class="prelude-eyebrow">
+      MỘT KHOẢNH KHẮC NHỎ TRƯỚC KHI BẮT ĐẦU
+    </div>
+
+    <div class="prelude-message" id="preludeMessage">
+      Có những câu chuyện xứng đáng được bắt đầu thật dịu dàng...
+    </div>
+
+    <div class="prelude-divider"></div>
+
+    <div class="prelude-caption">
+      Dành riêng cho em, mãi mãi.
+    </div>
+
+  </div>
+
+</div>
+
 
 <!-- ===========  ==========================
      LETTERS
 ===================================== -->
+
 
 <section class="screen" id="chapters">
 
@@ -2751,16 +3875,86 @@ function goTo(screenId) {
 
 }
 
+
+let journeyPreludeStarted = false;
+
+function showPreludeMessage(message) {
+
+  const element = document.getElementById("preludeMessage");
+
+  element.classList.remove("show");
+
+  setTimeout(() => {
+    element.textContent = message;
+    element.classList.add("show");
+  }, 250);
+
+}
+
 function startJourney() {
+
+  if (journeyPreludeStarted) return;
+
+  journeyPreludeStarted = true;
 
   playMusic();
 
   createParticles(8);
   createFloatingHearts(6);
 
-  goTo("chapters");
+  const prelude = document.getElementById("preludeOverlay");
+
+  prelude.classList.remove("leaving");
+  prelude.classList.add("show");
+
+  showPreludeMessage(
+    "Có những câu chuyện xứng đáng được bắt đầu thật dịu dàng..."
+  );
+
+  setTimeout(() => {
+    showPreludeMessage(
+      "Và từng khoảnh khắc nhỏ bé đã đưa chúng ta đến đây."
+    );
+
+    createParticles(6);
+
+  }, 4000);
+
+  setTimeout(() => {
+    showPreludeMessage(
+      "Nếu được lựa chọn một lần nữa..."
+    );
+
+    createFloatingHearts(5);
+
+  }, 9000);
+
+  setTimeout(() => {
+    showPreludeMessage(
+      "Anh vẫn sẽ chọn em."
+    );
+
+    createParticles(10);
+    createFloatingHearts(7);
+
+  }, 14000);
+
+  setTimeout(() => {
+
+    prelude.classList.add("leaving");
+
+    goTo("chapters");
+
+    setTimeout(() => {
+      prelude.classList.remove("show", "leaving");
+      journeyPreludeStarted = false;
+    }, 1000);
+
+  }, 18000);
 
 }
+
+
 
 
 /* =========================================
